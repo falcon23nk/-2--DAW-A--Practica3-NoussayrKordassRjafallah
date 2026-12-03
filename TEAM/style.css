@@ -1,0 +1,768 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=The+Nautigal:wght@400;700&display=swap');
+@import url('https://fonts.cdnfonts.com/css/georgia');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --naranja: #FF8307;
+    --crema: #E2D3B4;
+    --amarillo: #FFC507;
+    --dorado: #D4A24C;
+    --oscuro: #1A0000;
+    --rojo: #2A0F0F;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100vh;
+    overflow-x: hidden;
+}
+
+/*----HERO----*/
+.hero {
+    height: 68vh;
+    width: 100%;
+    background-color: #2A0F0F;
+
+    background-image:
+        linear-gradient(rgba(0, 0, 0, .5)),
+        url(../imagenes/hero-team.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    @media (max-width: 1000px) {
+        height: 80vh;
+    }
+
+    .nav-bar {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        grid-template-rows: clamp(4rem, 4.6875vw, 5.625rem);
+        align-items: center;
+        width: 100%;
+        padding: 0 clamp(1rem, 2vw, 2rem);
+        gap: clamp(1rem, 2vw, 2rem);
+        flex: 0 0 clamp(4rem, 4.6875vw, 5.625rem);
+
+        /* ---LOGO--- */
+        .nav-logo {
+            grid-column: 2;
+            grid-row: 1;
+            justify-self: center;
+            align-self: center;
+
+            img {
+                width: clamp(8rem, 12.5vw, 15rem);
+                height: auto;
+                display: block;
+            }
+        }
+
+        /* ---NAVIGATION--- */
+        .primary-navigation {
+            display: contents;
+
+            ul {
+                display: flex;
+                align-items: center;
+                list-style: none;
+                gap: clamp(1rem, 1.5vw, 2rem);
+            }
+
+            .nav-izquierda {
+                grid-column: 1;
+                grid-row: 1;
+                justify-self: end;
+                align-self: center;
+            }
+
+            .nav-derecha {
+                grid-column: 3;
+                grid-row: 1;
+                justify-self: start;
+                align-self: center;
+            }
+
+            li a {
+                text-decoration: none;
+                color: white;
+                font-family: Special Gothic Expanded One;
+                font-size: clamp(1rem, 1.1vw, 1.3rem);
+
+                &:hover {
+                    color: var(--naranja);
+                }
+            }
+        }
+
+        /* ---HAMBURGUER--- */
+        .menu-toggle {
+            display: none;
+
+            span {
+                position: absolute;
+                height: clamp(1px, 0.1042vw, 2px);
+                background: var(--crema);
+                border-radius: 99px;
+                left: 50%;
+                transform: translateX(-50%);
+                transition: .3s ease-out;
+
+                &:nth-child(1) {
+                    top: 15px;
+                    width: clamp(1.2rem, 1.333vw, 1.6rem);
+                }
+
+                &:nth-child(2) {
+                    top: 22px;
+                    width: clamp(1.2rem, 1.333vw, 1.6rem);
+                }
+
+                &:nth-child(3) {
+                    top: 29px;
+                    width: clamp(1rem, 1vw, 1.2rem);
+                }
+            }
+        }
+    }
+}
+
+
+/* TABLET Y MÓVIL */
+@media (max-width: 900px) {
+
+    .hero .nav-bar {
+        display: grid;
+        grid-template-columns: 1fr auto;
+
+        /* LOGO */
+        .nav-logo {
+            grid-column: 1;
+            justify-self: start;
+            z-index: 22;
+
+            img {
+                width: clamp(7rem, 14.5vw, 8.125rem);
+            }
+        }
+
+        /* ---HAMBURGUER--- */
+        .menu-toggle {
+            grid-column: 2;
+            justify-self: end;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(3px, 0.3vw, 5px);
+
+            border: none;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+            z-index: 23;
+
+            span {
+                position: static;
+                display: block;
+                height: clamp(1px, 0.1042vw, 2px);
+                width: clamp(1.2rem, 1.333vw, 1.6rem);
+                background: var(--crema);
+                border-radius: 99px;
+                transform: none;
+                transition: .3s ease;
+
+                &:nth-child(3) {
+                    width: clamp(1rem, 1vw, 1.2rem);
+                }
+            }
+        }
+
+        /* PANEL DESPLEGABLE */
+        .primary-navigation {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: clamp(1rem, 2vw, 2rem);
+
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+
+            padding: 0 clamp(2rem, 4vw, 4rem);
+            background-color: var(--rojo);
+            visibility: hidden;
+            pointer-events: none;
+
+            transform: translateX(100%);
+
+            transition:
+                opacity .4s ease,
+                visibility 0s linear .5s,
+                transform .5s ease-in-out;
+
+            ul {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: clamp(.75rem, 1.5vw, 1.5rem);
+                width: 100%;
+            }
+
+            li a {
+                display: block;
+                color: white;
+                text-decoration: none;
+                font-size: clamp(2rem, 5vw, 3.5rem);
+                padding-bottom: 1rem;
+            }
+
+            li {
+                min-width: 100%;
+                border-bottom: solid 1px var(--crema);
+                margin-bottom: 1rem;
+
+            }
+        }
+    }
+
+    /* MENÚ ABIERTO */
+    body.menu-open .hero .nav-bar .primary-navigation {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateX(0);
+
+        transition:
+            opacity .4s ease,
+            visibility 0s,
+            transform .5s ease-in-out;
+    }
+
+    /* ---HAMBURGUER--- */
+    body.menu-open .hero .nav-bar .menu-toggle {
+
+        span {
+            &:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            &:nth-child(2) {
+                opacity: 0;
+            }
+
+            &:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+                width: 1.6rem;
+            }
+        }
+    }
+
+    body.menu-open {
+        overflow: hidden;
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 640px) {
+
+    .hero .nav-bar {
+        padding: 0 clamp(1rem, 2vw, 2rem);
+
+        .nav-logo img {
+            width: clamp(6.5rem, 18vw, 7.1875rem);
+        }
+
+        .menu-toggle {
+            width: clamp(2rem, 5vw, 2.5rem);
+            height: clamp(2rem, 5vw, 2.5rem);
+
+            span {
+                &:nth-child(1) {
+                    top: 12px;
+                }
+
+                &:nth-child(2) {
+                    top: 19px;
+                }
+
+                &:nth-child(3) {
+                    top: 26px;
+                }
+            }
+        }
+    }
+}
+
+/*--BANDA--*/
+.banda-team {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+    background-color: var(--rojo);
+    padding: 1.5rem;
+
+    p {
+        color: var(--dorado);
+    }
+
+    h1 {
+        font-size: clamp(32px, 3.3333vw, 64px);
+        padding: clamp(3px, 0.3125vw, 6px) 0 clamp(24px, 1.6667vw, 32px);
+        color: white;
+    }
+
+    h3 {
+        color: var(--crema);
+        width: 60%;
+        margin: 0 auto;
+        font-size: clamp(0.9rem, 0.788rem + 0.427vw, 1.3rem);
+    }
+
+    & img {
+        width: clamp(3rem, 2.16rem + 3.2vw, 6rem);
+    }
+
+    @media (max-width: 750px) {
+        h3 {
+            width: 100%;
+        }
+    }
+
+}
+
+/*--KITCHEN--*/
+.kitchen {
+    text-align: center;
+    background-color: var(--oscuro);
+    padding-top: clamp(2rem, 5vw, 6rem);
+
+    .titulo-team {
+        padding: clamp(24px, 2.0833vw, 40px) 0 clamp(40px, 4.1667vw, 80px);
+        color: var(--amarillo);
+        margin-top: clamp(3rem, 8vw, 10rem);
+    }
+
+    /*--CHEFS--*/
+    .chef {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        max-width: 1200px;
+        margin: 0 auto;
+        align-items: center;
+        gap: clamp(1rem, 6vw, 7rem);
+        color: white;
+        border: solid 2px var(--dorado);
+
+        .biography-chef {
+            text-align: start;
+            height: 100%;
+            padding: clamp(1rem, 2vw, 2rem);
+
+            h1 {
+                color: white;
+                font-size: clamp(2rem, 4.1667vw, 5rem);
+                padding-bottom: clamp(1rem, 2vw, 2rem);
+            }
+
+            h3 {
+                font-size: clamp(1.25rem, 2vw, 2rem);
+                padding-bottom: clamp(.75rem, 1vw, 1rem);
+                color: var(--dorado);
+            }
+
+            p {
+                font-size: clamp(1rem, 1.5625vw, 1.5rem);
+                padding-bottom: clamp(1rem, 2vw, 2rem);
+                color: var(--crema);
+            }
+
+            span {
+                color: var(--amarillo);
+                font-size: clamp(1rem, 1.5625vw, 1.5rem);
+            }
+        }
+
+        img {
+            height: clamp(20rem, 33.3333vw, 40rem);
+        }
+
+        @media (max-width: 1300px) {
+            width: 90%;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        @media (max-width: 750px) {
+            grid-template-columns: 1fr;
+            padding: 2rem;
+            margin-bottom: 10rem;
+
+            img {
+                width: 80%;
+                height: auto;
+                margin: 0 auto;
+            }
+
+            .biography-chef {
+                width: 85%;
+                margin: 0 auto;
+            }
+
+        }
+    }
+
+    .equipo {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        text-align: center;
+        justify-content: center;
+        list-style: none;
+
+        .columnas {
+
+            h2 {
+                padding: clamp(12px, 1.25vw, 24px) 0 clamp(4px, 0.4167vw, 8px);
+                color: white;
+            }
+
+            p {
+                width: 50%;
+                margin: 0 auto;
+                padding-block: clamp(8px, 0.8333vw, 16px);
+                line-height: 1;
+                color: var(--crema);
+            }
+
+            h3 {
+                color: var(--amarillo);
+                font-size: 1rem;
+            }
+
+            @media (max-width: 1300px) {
+                padding-bottom: 2rem;
+            }
+
+            & img {
+                width: clamp(15rem, 13.6rem + 5.333vw, 20rem);
+            }
+
+            .iconos img {
+                width: clamp(0.8rem, 0.744rem + 0.213vw, 1rem);
+
+            }
+        }
+
+        @media (max-width: 1300px) {
+            grid-template-columns: 1fr;
+            padding-bottom: 1rem;
+        }
+    }
+}
+
+/*--MANAGMENT--*/
+.managment {
+    text-align: center;
+    padding-block: clamp(48px, 5vw, 96px);
+    background-color: var(--oscuro);
+
+    h1 {
+        padding: clamp(24px, 2.0833vw, 40px) 0 clamp(40px, 4.1667vw, 80px);
+        color: var(--amarillo);
+    }
+
+    .equipo-2 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+
+        .left-columns,
+        .right-columns {
+            display: contents;
+        }
+
+        .columnas-2 {
+            display: grid;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: clamp(16px, 1.6667vw, 32px);
+
+            & img {
+                width: clamp(9rem, 7.32rem + 6.4vw, 15rem);
+                margin: 0 auto;
+            }
+
+            .iconos img {
+                width: clamp(0.8rem, 0.744rem + 0.213vw, 1rem);
+            }
+
+            h2 {
+                padding: clamp(12px, 1.25vw, 24px) 0 clamp(4px, 0.4167vw, 8px);
+                color: white;
+            }
+
+            h3 {
+                font-size: clamp(11px, 0.8333vw, 16px);
+                padding-bottom: clamp(4px, 0.4167vw, 8px);
+                line-height: 1;
+                color: var(--amarillo);
+            }
+        }
+
+        @media (max-width: 1300px) {
+            grid-template-columns: 1fr 1fr;
+            width: 80%;
+            margin: 0 auto;
+
+        }
+    }
+}
+
+/*--GALLERY-TEAM--*/
+.gallery {
+    background-color: #1c0805;
+    color: #f4ece1;
+    text-align: center;
+    padding: clamp(32px, 3.3333vw, 64px) clamp(16px, 1.6667vw, 32px);
+
+    h2 {
+        color: var(--amarillo);
+        font-size: clamp(12px, 0.8333vw, 16px);
+        padding-bottom: clamp(4px, 0.4167vw, 8px);
+    }
+
+    h3 {
+        font-size: clamp(10px, 0.7292vw, 14px);
+        color: var(--crema);
+    }
+
+    h1 {
+        padding: clamp(16px, 1.6667vw, 32px) 0 clamp(8px, 0.8333vw, 16px);
+        font-size: clamp(2rem, 2.5vw, 3rem);
+    }
+
+    p {
+        width: 75%;
+        margin: 0 auto;
+        color: var(--crema);
+    }
+
+    .photos-gallery {
+        display: grid;
+        margin: clamp(24px, 2.5vw, 48px) auto 0;
+        gap: clamp(12px, 1.25vw, 24px);
+        max-width: clamp(480px, 100vw, 1440px);
+
+        grid-template-columns: clamp(80px, 8.3333vw, 160px) 1fr 1fr clamp(80px, 8.3333vw, 160px);
+        grid-template-rows: clamp(180px, 20.8333vw, 400px) clamp(120px, 13.0208vw, 250px);
+
+        grid-template-areas:
+            "logo1 photo1 photo1 logo2"
+            "logo1 photo2 photo3 logo2";
+
+        align-items: center;
+        justify-items: center;
+
+        .photo-1 {
+            grid-area: photo1;
+        }
+
+        .photo-2 {
+            grid-area: photo2;
+        }
+
+        .photo-3 {
+            grid-area: photo3;
+        }
+
+        .logo-1 {
+            grid-area: logo1;
+        }
+
+        .logo-2 {
+            grid-area: logo2;
+        }
+
+        .photo-1,
+        .photo-2,
+        .photo-3 {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+
+            &:hover {
+                transform: scale(1.04);
+            }
+        }
+
+        .logo-1,
+        .logo-2 {
+            width: clamp(80px, 8.3333vw, 160px);
+            height: auto;
+        }
+
+        @media (max-width: 750px) {
+            width: 90%;
+            grid-template-columns: 1fr;
+
+            /* I am defining the 3 rows corresponding to the 3 photos. */
+            grid-template-rows: auto auto auto;
+
+            grid-template-areas:
+                "photo1"
+                "photo2"
+                "photo3";
+
+            .logo-1,
+            .logo-2 {
+                display: none;
+            }
+
+            .photo-1,
+            .photo-2,
+            .photo-3 {
+                height: 250px;
+                width: 100%;
+            }
+        }
+    }
+}
+
+
+/*--FOOTER--*/
+
+.footer {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    background-color: #190505;
+    color: #ffffff;
+    padding: 3rem 6rem 0 0;
+    align-items: center;
+    font-family: Special Gothic Expanded One;
+
+    /* 1. Logo on the left occupying both rows */
+    img {
+        grid-row: 1 / 3;
+        max-height: 320px;
+        align-items: center;
+        transform: translateX(clamp(2rem, 4vw, 5rem));
+    }
+
+    /* 2. Block on the right side (the 3 columns) */
+    .column-footer {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        list-style: none;
+        text-align: center;
+        margin: 0 auto;
+
+        .timeline-footer {
+            h2 {
+                color: #d4a359;
+                font-size: clamp(0.9rem, 0.767rem + 0.444vw, 1.3rem);
+                margin-bottom: 1rem;
+            }
+
+            p,
+            a {
+
+                white-space: pre-line;
+                line-height: 1.5;
+                margin: 0;
+                font-size: clamp(0.9rem, 0.767rem + 0.444vw, 1.3rem);
+
+            }
+
+            .nav-footer {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+
+                li {
+                    margin-bottom: 0.4rem;
+                }
+
+                a {
+                    color: #ffffff;
+                    text-decoration: none;
+                    font-weight: bold;
+                    font-size: clamp(0.9rem, 0.767rem + 0.444vw, 1.3rem);
+
+                    &:hover {
+                        color: #d4a359;
+                    }
+                }
+            }
+        }
+    }
+
+    .under-footer {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid #d4a359;
+        padding-top: 1.5rem;
+        text-align: center;
+        font-size: clamp(0.4rem, 0.274rem + 0.48vw, 0.85rem);
+
+        width: 80%;
+        margin: 0 auto;
+
+        p {
+            margin: 0;
+        }
+    }
+}
+
+
+@media (max-width: 1350px) {
+
+    .footer {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0;
+        height: auto;
+        padding: 1rem 0;
+
+        .column-footer {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+
+            .nav-footer {
+                li {
+                    a {
+                        font-size: clamp(0.9rem, 0.767rem + 0.444vw, 1.3rem)
+                    }
+                }
+            }
+        }
+
+        img {
+            display: none;
+        }
+
+        .under-footer {
+            width: 80%;
+            margin: 1rem 0;
+
+            p {
+                color: var(--dorado);
+            }
+        }
+    }
+}
